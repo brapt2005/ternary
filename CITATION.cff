@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Interactive Ternary Phase Diagram Builder"
+message: "If you use this software in your teaching or research, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: "[Author Last Name]"
+    given-names: "[Author First Name]"
+    affiliation: "[Department Name, University Name]"
+    # orcid: "https://orcid.org"
+version: 1.0.0
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com[your-username]/[repository-name]"
+abstract: >-
+  A lightweight, zero-dependency, browser-based interactive tool for constructing,
+  analyzing, and exporting ternary phase diagrams. Features include interactive
+  point plotting, Catmull-Rom binodal spline fitting, tie-line snapping, shaded
+  multi-phase regions, live inverse lever-rule mass balance calculations,
+  and CSV, JSON, SVG, and high-resolution PNG export.
+keywords:
+  - ternary phase diagram
+  - chemical engineering
+  - thermodynamics
+  - phase equilibria
+  - lever rule
+  - interactive visualization
+

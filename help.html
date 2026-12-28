@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide — Ternary Phase Diagram Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .guide-container {
+      max-width: 820px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      line-height: 1.65;
+    }
+    .guide-container h2 {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .guide-container h2:first-of-type { margin-top: 8px; }
+    .guide-container ul, .guide-container ol { padding-left: 20px; }
+    .guide-container li { margin-bottom: 8px; }
+    .formula-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.9rem;
+    }
+    .example-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+    .example-table th, .example-table td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .example-table th { background: var(--input-bg); }
+    kbd {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar" style="max-width: 820px;">
+    <h1>📖 Ternary Phase Diagram — User Guide</h1>
+    <button onclick="window.close()">Close Tab</button>
+  </div>
+
+  <div class="guide-container">
+    <h2>1. Underlying Theory</h2>
+    <p>
+      A <strong>ternary phase diagram</strong> represents the phase behavior of a three-component mixture (<strong>A</strong>, <strong>B</strong>, and <strong>C</strong>) at constant temperature and pressure on an equilateral triangle.
+    </p>
+    <ul>
+      <li><strong>Vertices (100% Pure):</strong> Top = 100% A, Bottom-Left = 100% B, Bottom-Right = 100% C.</li>
+      <li><strong>Edges (Binary Mixtures):</strong> Each side represents a two-component system where the opposite vertex component is 0%.</li>
+      <li><strong>Composition Constraint:</strong> Every interior point satisfies <code>A% + B% + C% = 100%</code>.</li>
+      <li><strong>Reading Grid Lines:</strong> Constant <strong>A</strong> lines run horizontally (ticks on left edge); constant <strong>B</strong> lines run parallel to the right edge (ticks on base); constant <strong>C</strong> lines run parallel to the left edge (ticks on right edge).</li>
+      <li><strong>Tie-Lines &amp; Inverse Lever Rule:</strong> Inside a two-phase immiscibility envelope, a tie-line connects two equilibrium phases (<strong>P1</strong> and <strong>P2</strong>). For an overall feed mixture <strong>M</strong> lying on that tie-line, the phase mass fractions are inversely proportional to segment lengths:
+        <div class="formula-box">
+          Fraction of P1 = length(M → P2) / length(P1 → P2)<br>
+          Fraction of P2 = length(P1 → M) / length(P1 → P2)
+        </div>
+      </li>
+    </ul>
+
+    <h2>2. Tool Instructions</h2>
+    <ul>
+      <li><strong>Diagram Title, Vertex Labels, Text Size &amp; Grid:</strong> Use Section 3 to set the title displayed in the top-left corner of the canvas, rename components <strong>A</strong>, <strong>B</strong>, and <strong>C</strong>, toggle the 10% grid lines, scale diagram text size (<em>Small</em>, <em>Normal</em>, or <em>Large</em>), or pick the active <strong>Draw Colour</strong> for newly plotted elements.</li>
+      <li><strong>Point:</strong> Click inside the triangle—or enter exact numbers in Section 2—to plot compositions. If entered values do not sum to 100% (±0.1%), a warning appears with an option to auto-normalise or edit. Click <em>Connect Plotted Points as Curve</em> to fit a smooth spline through all standalone points.</li>
+      <li><strong>Tie-Line:</strong> Click two equilibrium boundary points to connect them with a dashed tie-line. Clicking within 12px of an existing point or curve node automatically snaps to its exact coordinates.</li>
+      <li><strong>Curve:</strong> Click 3 or more points along a phase boundary, then click <em>Complete Smooth Curve</em> to draw a binodal spline.</li>
+      <li><strong>Region:</strong> Click 3 or more vertices to outline a single- or multi-phase zone, then click <em>Complete Shaded Region</em>.</li>
+      <li><strong>Label:</strong> Enter text (e.g., <code>1-Phase</code>, <code>L1 + L2</code>) and click anywhere on the canvas to place an annotation.</li>
+      <li><strong>Lever:</strong> Click on or near an existing tie-line to place a feed point (<strong>M</strong>) and calculate the exact phase split.</li>
+      <li><strong>Edit &amp; Undo:</strong> Drag any plotted dot, curve node, or region vertex in <strong>Point</strong> mode (or hold <kbd>Shift</kbd> while dragging in any other mode). Text labels can be dragged anytime. Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> (or click <em>Undo</em>) to remove the last vertex or element.</li>
+      <li><strong>Import / Export (CSV, SVG &amp; PNG):</strong> Save your diagram as a scalable vector graphic (<code>.svg</code>) or a high-resolution raster image (<code>.png</code>, matching your active Dark or Light theme background). You can also export or import raw coordinate data as <code>.csv</code> (format: <code>Type,A_pct,B_pct,C_pct</code>).</li>
+      <li><strong>Presets &amp; Full Projects (.json):</strong> Use Section 5 to load built-in example diagrams (such as Liquid–Liquid Extraction or a Ternary Eutectic), or click <em>Save Project</em> / <em>Load Project</em> to save and restore your complete workspace—including vertex names, colours, text labels, curves, tie-lines, and lever-rule settings—as a <code>.json</code> file.</li>
+      <li><strong>Privacy &amp; Security:</strong> All calculations, file imports, and image exports run locally in your web browser—no diagram data is ever uploaded to a server. Imported <code>.json</code> and <code>.csv</code> files undergo strict type, coordinate, and HTML-escaping validation alongside a browser Content Security Policy.</li>
+    </ul>
+
+    <h2>3. Quick Worked Example (Water – Acetic Acid – Chloroform)</h2>
+    <p>Try building a classic liquid–liquid extraction diagram in 4 steps (or load it directly from <strong>Section 5 → Water – Acetic Acid – Chloroform</strong>):</p>
+    <ol>
+      <li><strong>Set Labels:</strong> Rename A = <code>Acetic Acid</code>, B = <code>Water</code>, C = <code>Chloroform</code>.</li>
+      <li><strong>Plot the Binodal Curve:</strong> Select <strong>Point</strong> mode, enter the 5 points below in Section 2, and click <strong>Connect Plotted Points as Curve</strong>:
+        <table class="example-table">
+          <thead>
+            <tr><th>Point</th><th>Acetic Acid (A%)</th><th>Water (B%)</th><th>Chloroform (C%)</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>0</td><td>98</td><td>2</td><td>Water-rich binary limit</td></tr>
+            <tr><td>2</td><td>25</td><td>65</td><td>10</td><td>Water-rich branch</td></tr>
+            <tr><td>3</td><td>42</td><td>33</td><td>25</td><td>Near plait point</td></tr>
+            <tr><td>4</td><td>22</td><td>8</td><td>70</td><td>Chloroform-rich branch</td></tr>
+            <tr><td>5</td><td>0</td><td>1</td><td>99</td><td>Chloroform-rich binary limit</td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><strong>Add a Tie-Line:</strong> Switch to <strong>Tie-Line</strong> mode and connect Point 2 <code>(25, 65, 10)</code> to Point 4 <code>(22, 8, 70)</code>.</li>
+      <li><strong>Calculate Lever Rule:</strong> Switch to <strong>Lever</strong> mode and click near the middle of your tie-line to inspect the exact split between the aqueous (P1) and organic (P2) phases.</li>
+    </ol>
+  </div>
+
+</body>
+</html>
+

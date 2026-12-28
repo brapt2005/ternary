@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none';">
+  <title>Ternary Phase Diagram Builder</title>
+  <div class="header-bar">
+    <h1>Ternary Phase Diagram Builder</h1>
+    <div style="display: flex; gap: 8px;">
+      <a href="help.html" target="_blank" rel="noopener" class="btn-link">📖 User Guide</a>
+      <button id="theme-toggle" onclick="toggleTheme()">☀️ Light Theme</button>
+    </div>
+  </div>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!--h1>Interactive Ternary Phase Diagram Builder</h1-->
+
+  <div class="container">
+    <!-- Diagram Canvas -->
+    <div class="canvas-card">
+      <svg id="diagram" viewBox="0 0 600 560">
+        <g id="grid-layer"></g>
+        <g id="regions-layer"></g>
+        <g id="lines-layer"></g>
+        <g id="points-layer"></g>
+        <g id="labels-layer"></g>
+        <circle id="cursor-dot" r="4" fill="#2563eb" opacity="0" pointer-events="none"></circle>
+      </svg>
+      <div class="readout" id="readout">Hover over the triangle to inspect composition</div>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="controls-card">
+      <!-- Drawing Mode -->
+      <div class="section">
+        <h3>1. Drawing Mode</h3>
+        <div class="mode-group" style="grid-template-columns: repeat(3, 1fr);">
+          <button id="mode-point" class="active" onclick="setMode('point')">Point</button>
+          <button id="mode-line" onclick="setMode('line')">Tie-Line</button>
+          <button id="mode-curve" onclick="setMode('curve')">Curve</button>
+          <button id="mode-poly" onclick="setMode('poly')">Region</button>
+          <button id="mode-label" onclick="setMode('label')">Label</button>
+          <button id="mode-lever" onclick="setMode('lever')">Lever</button>
+        </div>
+        <p id="mode-hint" class="hint">
+          Click inside the triangle to plot a composition point.
+        </p>
+        <div id="label-input-box" style="display:none; margin-top:8px;">
+          <input type="text" id="customLabelText" placeholder="Enter annotation (e.g., 1-Phase, L1 + L2)..." value="1-Phase">
+        </div>
+        <div id="lever-box" class="lever-card" style="display:none;">
+          Click near any existing tie-line to place a feed mixture (M) and compute phase fractions.
+        </div>
+        <div id="multi-actions" style="display:none; margin-top:8px;">
+          <button class="primary" id="finish-btn" onclick="finishMultiPoint()">Complete</button>
+        </div>
+      </div>
+
+
+      <!-- Manual Input -->
+      <div class="section">
+        <h3>2. Add Exact Composition (%)</h3>
+        <div class="row">
+          <input type="number" id="inA" placeholder="A %" min="0" max="100" step="0.1">
+          <input type="number" id="inB" placeholder="B %" min="0" max="100" step="0.1">
+          <input type="number" id="inC" placeholder="C %" min="0" max="100" step="0.1">
+        </div>
+        <!--button class="primary" onclick="addManualPoint()">Plot Point (Auto-Normalises)</button-->
+        <button class="primary" onclick="addManualPoint()">Plot Point</button>
+        <button class="connect" onclick="connectPointsAsCurve()" style="width:100%; margin-top:6px;">Connect Plotted Points as Curve</button>
+      </div>
+
+      <!-- Component Labels -->
+      <div class="section">
+        <h3>3. Diagram Title, Labels &amp; Grid</h3>
+        <div class="row">
+          <input type="text" id="diagTitle" placeholder="Diagram Title (optional)..." value="Ternary Phase Diagram" oninput="render()">
+        </div>
+        <div class="row">
+          <input type="text" id="lblA" value="Component A (Top)" oninput="render()">
+        </div>
+        <div class="row">
+          <input type="text" id="lblB" value="Component B (Left)" oninput="render()">
+          <input type="text" id="lblC" value="Component C (Right)" oninput="render()">
+        </div>
+        <div class="row" style="justify-content: space-between; margin-top: 6px;">
+          <label><input type="checkbox" id="showGrid" checked onchange="render()">Grid</label> <!--Show 10% Grid</label-->
+          <label style="display:flex; align-items:center; gap:4px;">
+            Font size:
+            <select id="fontScale" onchange="render()" style="width:auto; padding:3px 6px;">
+              <option value="0.85">Small</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.2">Large</option>
+            </select>
+          </label>
+          <label>Colour: <input type="color" id="activeColor" value="#2563eb"></label>
+        </div>
+        <!--div class="row" style="justify-content: space-between; margin-top: 6px;">
+          <label><input type="checkbox" id="showGrid" checked onchange="render()"> Grid</label>
+          <label style="display:flex; align-items:center; gap:4px;">
+            Font size:
+            <select id="fontScale" onchange="render()" style="width:auto; padding:3px 6px;">
+              <option value="0.85">Small</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.2">Large</option>
+            </select>
+          </label>
+          <label style="display:flex; align-items:center; gap:4px;">
+            Colour: <input type="color" id="activeColor" value="#2563eb">
+          </label>
+        </div-->
+      </div>
+
+      <!-- Plotted Items & Export -->
+      <div class="section">
+        <h3>4. Plotted Elements</h3>
+        <div class="data-list" id="data-list"></div>
+        <input type="file" id="csvInput" accept=".csv,text/csv" style="display:none" onchange="importCSV(event)">
+        <input type="file" id="jsonInput" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
+        
+        <div class="row" style="margin-top: 10px;">
+          <button onclick="document.getElementById('csvInput').click()" style="flex:1;">Import CSV</button>
+          <button onclick="exportCSV()" style="flex:1;">Export CSV</button>
+        </div>
+        
+        <div class="row">
+          <button onclick="undoLast()" style="flex:1;">↩ Undo</button>
+          <button onclick="exportSVG()" style="flex:1;">Save SVG</button>
+          <button onclick="exportPNG()" style="flex:1;">Save PNG</button>
+          <button class="danger" onclick="clearAll()" style="flex:1;">Clear</button>
+        </div>
+      </div>
+        
+      <!-- Preset Objects -->
+      <div class="section">
+        <h3 style="margin-top: 14px;">5. Full Diagram Presets (.json)</h3>
+        <div class="row">
+          <select id="presetSelect" onchange="loadPreset(this.value)" style="flex:1;">
+            <option value="">-- Load Example Preset --</option>
+            <option value="lle">Water – Acetic Acid – Chloroform (LLE)</option>
+            <option value="eutectic">Simple Ternary Eutectic (A–B–C)</option>
+          </select>
+        </div>
+        
+        <div class="row">
+          <button onclick="exportJSON()" style="flex:1;">💾 Save Project</button>
+          <button onclick="document.getElementById('jsonInput').click()" style="flex:1;">📂 Load Project</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <div>
+      &copy; 2026 <a href="https://linktr.ee/vraptis" class="lic-link" target="_blank">Vasilios Raptis</a>. This code <!--a href="https://github.com/brapt2005/ternary" class="lic-link" target="_blank"-->is provided <!--/a-->under the <a href="./MIT.txt" class="lic-link" target="_blank">MIT license</a>
+    </div>
+    <div class="security-note">
+      🔒 <strong>Privacy &amp; Security:</strong> 100% client-side execution (no data is transmitted or stored on any server).<br> Protected by HTML/SVG output escaping, strict JSON schema validation, and a Content Security Policy (<code>connect-src 'none'</code>).
+    </div>
+  </footer>
+
+  <script src="math.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

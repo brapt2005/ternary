@@ -150,8 +150,8 @@ a tie-line connects two equilibrium phases, **P** and **Q**. For an overall feed
 mixture **M** lying on that tie-line, the corresponding phase fractions are 
 inversely proportional to segment lengths:  
 
-        P fraction = |MP|/|PQ|
-        Q fraction = |QM|/|PQ|
+        P fraction = |MQ|/|PQ|
+        Q fraction = |PM|/|PQ|
 
 ## 5. How to cite 
 Please cite as follows: 

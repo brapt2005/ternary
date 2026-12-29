@@ -158,7 +158,7 @@ Please cite as follows:
 ```
 Vasilios Raptis (2026), 
 Interactive Ternary Phase Diagram Builder, 
-https://github.com/brapt2005/ternary (accessed on: ... \<insert date\> ...)
+https://github.com/brapt2005/ternary (accessed on: ... <insert date> ...)
 ```
 or use the metadata in [`CITATION.cff`](CITATION.cff) 
 

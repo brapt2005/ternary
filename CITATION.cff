@@ -3,17 +3,17 @@ title: "Interactive Ternary Phase Diagram Builder"
 message: "If you use this software in your teaching or research, please cite it using the metadata from this file."
 type: software
 authors:
-  - family-names: "[Author Last Name]"
-    given-names: "[Author First Name]"
-    affiliation: "[Department Name, University Name]"
-    # orcid: "https://orcid.org"
+  - family-names: "Raptis"
+    given-names: "Vasilios"
+    affiliation: "Department of Chemistry, National and Kapodistrian University of Athens; Department of Computer Science and Engineering, European University Cyprus"
+    # orcid: "https://orcid.org/0000-0002-2276-8374"
 version: 1.0.0
-date-released: "2026-12-28"
+date-released: "2026-12-29"
 license: MIT
-repository-code: "https://github.com[your-username]/[repository-name]"
+repository-code: "https://github.com.brapt2005/ternary"
 abstract: >-
   A lightweight, zero-dependency, browser-based interactive tool for constructing,
-  analyzing, and exporting ternary phase diagrams. Features include interactive
+  analysing, and exporting ternary phase diagrams. Features include interactive
   point plotting, Catmull-Rom binodal spline fitting, tie-line snapping, shaded
   multi-phase regions, live inverse lever-rule mass balance calculations,
   and CSV, JSON, SVG, and high-resolution PNG export.
